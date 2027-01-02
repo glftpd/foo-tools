@@ -1,0 +1,36 @@
+#
+# $Id: Makefile.in,v 1.1 2003/05/24 05:39:36 sorend Exp $
+# $Source: /home/cvs/footools/footools/src/lib/Makefile.in,v $
+#
+# Uncomment this to make win32/cygwin versions.
+# DEFS = -DWIN32
+#
+# Use this if you have a system without fnmatch() function.
+# DEFS = -DNO_FNMATCH
+
+include ../Makefile.config
+
+SRCDIR = ..
+
+OBJS = dirlist.o cookie.o common.o genlistc.o sfv.o macro.o gllogs.o pwdfile.o stringtokenizer.o security.o sockop.o who.o xferlog.o mpegtool.o
+
+all:   $(OBJS)
+
+libhttpd:
+	@if [ ! -s libhttpd.a ]; then \
+	  sha512sum -c libhttpd-1.4.sha512sum && tar xvf libhttpd-1.4.tar.gz; \
+	  cd libhttpd-1.4 && echo n | ./configure && \
+            sed -i '/int httpdAdd\(CContent\|StaticContent\|EmberContect\)/,/char \*name;/ { /char \*name;/s/$$/\n    int indexFlag;/; }' src/api.c && \
+	    $(MAKE) all && \
+	    ranlib src/libhttpd.a && chmod 744 src/libhttpd.a && cp src/httpd.h src/libhttpd.a ..; \
+	else \
+	  echo "libhttpd already build"; \
+	fi
+
+clean:
+	rm -f *.o *~ libhttpd.a httpd.h; rm -rf libhttpd-1.4
+
+release:
+	@mkdir $(RELEASEDIR)/lib
+	@cp Makefile README* *.c *.h $(RELEASEDIR)/lib
+

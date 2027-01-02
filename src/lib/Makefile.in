@@ -19,7 +19,15 @@ all:   $(OBJS)
 libhttpd:
 	@if [ ! -s libhttpd.a ]; then \
 	  sha512sum -c libhttpd-1.4.sha512sum && tar xvf libhttpd-1.4.tar.gz; \
-	  cd libhttpd-1.4 && echo n | ./configure && $(MAKE) all && \
+	  sed -i '/int httpdAdd\(CContent\|StaticContent\|EmberContect\)/,/\*name;/ { /\*name;/ { N; /int[ \t]*indexFlag;/! s/\*name;/&\n\tint\tindexFlag;/; } }' libhttpd-1.4/src/api.c \
+		libhttpd-1.4/src/api.c && \
+	  sed -i 's/httpdAddEmberContect/httpdAddEmberContent/g' \
+	    libhttpd-1.4/src/api.c \
+	    libhttpd-1.4/test/test_httpd.c && \
+	  sed -i '/#include "httpd.h".*/ { N; /#include <stdlib.h>/! s/#include "httpd.h".*/&\n#include <stdlib.h>\n#include <string.h>/; }' \
+		libhttpd-1.4/test/test_httpd.c && \
+	  cd libhttpd-1.4 && echo n | ./configure && \
+	    $(MAKE) all && \
 	    ranlib src/libhttpd.a && chmod 744 src/libhttpd.a && cp src/httpd.h src/libhttpd.a ..; \
 	else \
 	  echo "libhttpd already build"; \
