@@ -17,11 +17,13 @@
 *.out
 *.app
 
+libhttpd-1.4/
 simple_entry
 entry
 datanode
 *.pid
 nfocleaner
+foobnc
 foo-nukes
 foo-pre
 mp3info
@@ -34,6 +36,7 @@ webspy
 zipcheck
 tester
 mp3genre
+httpd.h
 
 Makefile
 config.h
@@ -43,6 +46,9 @@ config.log
 autom4te.cache/
 *.swp
 
+.vscode/
+test/
+tmp/
 *.bak
 *.log
 *.debug
@@ -53,8 +59,8 @@ autom4te.cache/
 *_old
 
 # Includes
+!src/pre/modules/mp3info
 !testing/mover/Makefile
 !testing/new/Makefile
 !unsorted-older/kicker/Makefile
 !unsorted-older/lastraces/Makefile
-

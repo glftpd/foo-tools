@@ -50,8 +50,10 @@ clean:
 
 distclean: clean
 	/bin/rm -f Makefile config.h config.status config.cache config.log
-#	@for dir in ${DIRS}; do \
-#	  (cd $$dir && $(MAKE) distclean) \
-#	  || case "$(MFLAGS)" in *k*) fail=yes;; *) exit 1;; esac; \
-#	done && test -z "$$fail"
+
+distclean-dirs:
+	@for dir in ${DIRS}; do \
+	  (cd $$dir && $(MAKE) distclean) \
+	  || case "$(MFLAGS)" in *k*) fail=yes;; *) exit 1;; esac; \
+	done && test -z "$$fail"
 

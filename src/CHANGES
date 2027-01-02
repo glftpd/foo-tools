@@ -61,6 +61,8 @@ Sep 28 2004: * Added WOY to the SECTION dir as a macro for Week of Year.
 
 Cheers, Tanesha Team <tanesha@tanesha.net>.
 
+--------------------
+
 //PCFiL
 Jul 27 2011: * Fixed dirlog damage on x64 OS for foo-pre
              * Fixed foo-spy (spy) with new glftpd headers. (remember to set key in who.cfg)
@@ -102,8 +104,16 @@ Jan 25 2020: * fixed audiosort mod: pre dirs are enclosed in single quote now
 
 Apr 16 2021: * fixed overflow adding stats with multiple stat_section lines w/ seperate creds:
                  'malloc(): invalid (next) size (unsorted)' (or 'stack smashing detected')
-    (thanks to MickMouse, SoniCFL and f* for pointing this out).
+               (thanks to MickMouse, SoniCFL and f* for pointing this out).
 
 Mar 03 2022: + added mod_prebw
              + updated genres in mp3genre.h from pzs-ng's multimedia.c
              * fixed makefiles/compiler warnings for foobnc and sfv
+
+Jun 28 2023: * changed date macros for 'dir' property to %MM %DD etc
+             * changed prebw module to run bin without any output
+
+Feb 29 2024: + added flac module, thanks to an anonymous 'donor'
+Mar 02 2024: * cleaned up mod_flac a bit and added artist/album tags, vendor_string
+Mar 03 2024: * fixed module tester
+
