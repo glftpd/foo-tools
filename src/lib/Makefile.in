@@ -27,7 +27,7 @@ libhttpd:
 	  sed -i '/#include "httpd.h".*/ { N; /#include <stdlib.h>/! s/#include "httpd.h".*/&\n#include <stdlib.h>\n#include <string.h>/; }' \
 		libhttpd-1.4/test/test_httpd.c && \
 	  cd libhttpd-1.4 && echo n | ./configure && \
-	    $(MAKE) all  CC="gcc -std=gnu89" && \
+	    $(MAKE) all && \
 	    ranlib src/libhttpd.a && chmod 744 src/libhttpd.a && cp src/httpd.h src/libhttpd.a ..; \
 	else \
 	  echo "libhttpd already build"; \
